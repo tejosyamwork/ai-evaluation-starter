@@ -1,0 +1,5 @@
+task,variant,run,passed
+summary,baseline,1,true
+summary,concise,1,true
+calculation,baseline,1,true
+calculation,concise,1,false
