@@ -18,6 +18,13 @@ class EvaluationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'duplicate'):
                 summarize(path)
 
+    def test_rejects_short_rows(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'results.csv'
+            path.write_text('task,variant,run,passed\na,base,1\n')
+            with self.assertRaisesRegex(ValueError, 'missing field'):
+                summarize(path)
+
 
 if __name__ == '__main__':
     unittest.main()

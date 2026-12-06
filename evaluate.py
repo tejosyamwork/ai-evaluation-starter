@@ -14,6 +14,8 @@ def summarize(path):
         if required - set(reader.fieldnames or []):
             raise ValueError('Required columns: task, variant, run, passed')
         for line, row in enumerate(reader, 2):
+            if any(row.get(k) is None for k in required):
+                raise ValueError(f'Line {line}: missing field')
             task, variant, run, passed = (row[k].strip() for k in ('task', 'variant', 'run', 'passed'))
             if not all((task, variant, run)) or passed.lower() not in {'true', 'false'}:
                 raise ValueError(f'Line {line}: identifiers required; passed must be true or false')
